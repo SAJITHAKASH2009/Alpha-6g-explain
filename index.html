@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>© ALPHA TECH | 6G Wireless Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --neon: #00f0ff;
+            --bg-dark: #050505;
+            --bg-light: #0d0d0d;
+            --glass: rgba(0, 240, 255, 0.05);
+            --glass-border: rgba(0, 240, 255, 0.3);
+            --text-main: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon);
+            border-radius: 10px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes neon-pulse {
+            0%, 100% { text-shadow: 0 0 5px var(--neon), 0 0 10px var(--neon), 0 0 20px var(--neon); }
+            50% { text-shadow: 0 0 2px var(--neon), 0 0 5px var(--neon), 0 0 10px var(--neon); }
+        }
+
+        .scroll-hidden {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- BUTTONS --- */
+        .neon-btn {
+            background: transparent;
+            color: var(--neon);
+            border: 1px solid var(--neon);
+            padding: 12px 24px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            outline: none;
+            position: relative;
+            box-shadow: 0 0 10px var(--glass-border), inset 0 0 10px var(--glass-border);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .neon-btn:hover {
+            background: var(--neon);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px var(--neon), inset 0 0 10px var(--neon);
+            font-weight: 700;
+        }
+
+        /* --- UTILITIES --- */
+        section {
+            padding: 80px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2.section-title {
+            color: var(--neon);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 0 0 10px var(--neon);
+            text-transform: uppercase;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+            border-color: var(--neon);
+        }
+
+        /* --- HEADER / HERO --- */
+        #hero {
+            background: linear-gradient(rgba(5, 5, 5, 0.8), rgba(5, 5, 5, 0.9)), 
+                        url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2000') center/cover no-repeat;
+            text-align: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            color: #fff;
+            animation: neon-pulse 2s infinite;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 40px;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about {
+            background: linear-gradient(to bottom, var(--bg-dark), var(--bg-light));
+            flex-direction: row;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text { flex: 1; }
+        .about-image {
+            flex: 1;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            border: 2px solid var(--neon);
+            box-shadow: 0 0 30px var(--glass-border);
+        }
+
+        /* --- KEY FEATURES --- */
+        #features { background: var(--bg-light); }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+        }
+
+        .feature-card h3 {
+            color: var(--neon);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* --- USE CASES --- */
+        #use-cases {
+            background: linear-gradient(to bottom, var(--bg-light), var(--bg-dark));
+        }
+
+        .use-case-card {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+        }
+
+        .use-case-card img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            transition: opacity 0.3s ease, transform 0.5s ease;
+            z-index: 1;
+        }
+
+        .use-case-card:hover img {
+            opacity: 0.6;
+            transform: scale(1.1);
+        }
+
+        .use-case-card h3 {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            text-shadow: 0 0 10px #000, 0 0 20px var(--neon);
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        /* --- TIMELINE --- */
+        #timeline { background: var(--bg-dark); }
+
+        .timeline-wrapper {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            border-left: 3px solid var(--neon);
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background: var(--bg-dark);
+            border: 3px solid var(--neon);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon);
+        }
+
+        .timeline-item h3 {
+            color: var(--neon);
+            margin-bottom: 10px;
+        }
+
+        /* --- CONTACT --- */
+        #contact {
+            background: linear-gradient(to top, #00151a, var(--bg-dark));
+            text-align: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+
+        .contact-box {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020202;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--neon);
+            box-shadow: 0 -10px 30px rgba(0, 240, 255, 0.1);
+        }
+
+        footer p { color: var(--neon); letter-spacing: 1px; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            #about { flex-direction: column; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="hero">
+        <div class="hero-content scroll-hidden">
+            <h1>© ALPHA TECH</h1>
+            <p>Next-Generation 6G Wireless Technology</p>
+            <button class="neon-btn" onclick="scrollToSection('about')">Explore 6G</button>
+            <button class="neon-btn" onclick="scrollToSection('contact')">Get Project</button>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="about-text scroll-hidden">
+            <h2 class="section-title" style="text-align: left;">What is 6G?</h2>
+            <div class="glass-card">
+                <p>6G is the sixth generation of mobile network technology. Operating in the terahertz (THz) band, it promises ultra-high speeds, near-zero latency, and fully AI-driven network optimization. It moves beyond connecting devices to seamlessly bridging the physical, digital, and biological worlds.</p>
+            </div>
+        </div>
+        <div class="about-image scroll-hidden">
+            <img src="https://i.imgur.com/5L2FCcE.png" alt="Futuristic AI Bot">
+        </div>
+    </section>
+
+    <section id="features">
+        <h2 class="section-title scroll-hidden">Core Architecture</h2>
+        <div class="grid-container">
+            <div class="glass-card feature-card scroll-hidden">
+                <h3>Speed up to 1 Tbps</h3>
+                <p>Downloading vast amounts of data in a fraction of a millisecond using sub-terahertz frequencies.</p>
+            </div>
+            <div class="glass-card feature-card scroll-hidden">
+                <h3>AI-Native Network</h3>
+                <p>Built from the ground up with embedded Artificial Intelligence for predictive routing and self-healing.</p>
+            </div>
+            <div class="glass-card feature-card scroll-hidden">
+                <h3>Hologram Communication</h3>
+                <p>High-fidelity, real-time volumetric displays replacing traditional flat video calls.</p>
+            </div>
+            <div class="glass-card feature-card scroll-hidden">
+                <h3>Massive IoT</h3>
+                <p>Millions of connected devices per square kilometer without signal degradation or drops.</p>
+            </div>
+            <div class="glass-card feature-card scroll-hidden">
+                <h3>Ultra-Low Latency</h3>
+                <p>Microsecond response times enabling perfect synchronization for machines and robotics.</p>
+            </div>
+            <div class="glass-card feature-card scroll-hidden">
+                <h3>XR & Metaverse Ready</h3>
+                <p>The necessary infrastructure to support fully immersive, persistent virtual realities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="use-cases">
+        <h2 class="section-title scroll-hidden">Future Applications</h2>
+        <div class="grid-container">
+            <div class="use-case-card glass-card scroll-hidden">
+                <img src="https://images.unsplash.com/photo-1480694313141-fce5e697ee25?q=80&w=800" alt="Smart City">
+                <h3>Smart Cities</h3>
+            </div>
+            <div class="use-case-card glass-card scroll-hidden">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=800" alt="Autonomous Vehicle">
+                <h3>Autonomous Vehicles</h3>
+            </div>
+            <div class="use-case-card glass-card scroll-hidden">
+                <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?q=80&w=800" alt="Surgery Tech">
+                <h3>Remote Surgery</h3>
+            </div>
+            <div class="use-case-card glass-card scroll-hidden">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800" alt="Space Tech">
+                <h3>Military & Space Tech</h3>
+            </div>
+            <div class="use-case-card glass-card scroll-hidden">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800" alt="Gaming">
+                <h3>Ultra-Realistic Gaming</h3>
+            </div>
+            <div class="use-case-card glass-card scroll-hidden">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800" alt="Cybernetics">
+                <h3>Brain-Computer Interfaces</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline">
+        <h2 class="section-title scroll-hidden">Deployment Timeline</h2>
+        <div class="timeline-wrapper">
+            <div class="timeline-item scroll-hidden">
+                <h3>2024–2026</h3>
+                <p><strong>Research & Standards:</strong> Global consortiums finalize requirements, spectrum allocation, and early technological frameworks.</p>
+            </div>
+            <div class="timeline-item scroll-hidden">
+                <h3>2027–2029</h3>
+                <p><strong>Testing & Prototypes:</strong> Hardware development, satellite integrations, and localized beta testing in major smart cities.</p>
+            </div>
+            <div class="timeline-item scroll-hidden">
+                <h3>2030+</h3>
+                <p><strong>Public Commercial Use:</strong> Global rollout begins. Consumer devices hit the market fully equipped with 6G capabilities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title scroll-hidden">Connect With Us</h2>
+        <div class="glass-card contact-box scroll-hidden">
+            <p style="margin-bottom: 30px; font-size: 1.2rem;">Looking for custom tech websites, student projects, or live demos? Get in touch with the development team.</p>
+            <button class="neon-btn" onclick="openWhatsApp()">Contact via WhatsApp</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© ALPHA TECH | Future Wireless Solutions</p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling Function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // JavaScript open link for Contact Button
+        function openWhatsApp() {
+            window.open('https://wa.link/d547tt', '_blank');
+        }
+
+        // Scroll-based fade-in animation using Intersection Observer
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("scroll-visible");
+                        // Optional: Stop observing once animated in
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1 // Triggers when 10% of the element is visible
+            });
+
+            const hiddenElements = document.querySelectorAll(".scroll-hidden");
+            hiddenElements.forEach((el) => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
